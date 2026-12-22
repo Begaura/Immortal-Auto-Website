@@ -25,7 +25,8 @@ const serviceOptions = [
   'Other',
 ]
 
-// Field names must match the hidden "contact" form in index.html (Netlify Forms).
+// Field names must match the hidden "contact" form in index.html (Netlify Forms),
+// except `date`, which is sent as "Preferred Service Date" (see handleSubmit).
 const emptyForm = {
   name: '',
   email: '',
@@ -71,11 +72,17 @@ export default function Contact() {
     setError('')
 
     try {
+      const { date: _date, ...withoutDate } = form
       const res = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        // Send the date as "Monday, January 5, 2027" so the notification email is easy to read.
-        body: new URLSearchParams({ 'form-name': 'contact', ...form, date: formatLongDate(form.date) }).toString(),
+        // The field name is the label in Netlify's notification email, and the date is written out
+        // ("Monday, January 5, 2027") so the email is easy to read.
+        body: new URLSearchParams({
+          'form-name': 'contact',
+          ...withoutDate,
+          'Preferred Service Date': formatLongDate(form.date),
+        }).toString(),
       })
 
       if (!res.ok) throw new Error('Failed to send message')
