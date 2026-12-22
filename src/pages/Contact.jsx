@@ -19,15 +19,40 @@ const serviceOptions = [
   'Other',
 ]
 
+// Field names must match the hidden "contact" form in index.html (Netlify Forms).
+const emptyForm = {
+  name: '',
+  email: '',
+  phone: '',
+  year: '',
+  make: '',
+  model: '',
+  engine: '',
+  mileage: '',
+  vin: '',
+  service: '',
+  date: '',
+  message: '',
+}
+
+const vehicleFields = [
+  { name: 'year', label: 'Year', placeholder: '2018', inputMode: 'numeric', span: 'sm:col-span-2' },
+  { name: 'make', label: 'Make', placeholder: 'Ford', span: 'sm:col-span-2' },
+  { name: 'model', label: 'Model', placeholder: 'F-350', span: 'sm:col-span-2' },
+  { name: 'engine', label: 'Engine', placeholder: '6.7L Power Stroke', span: 'sm:col-span-3' },
+  { name: 'mileage', label: 'Mileage (km)', placeholder: '185,000', inputMode: 'numeric', span: 'sm:col-span-3' },
+  {
+    name: 'vin',
+    label: 'VIN',
+    placeholder: '17 characters — driver-side dash or door jamb',
+    maxLength: 17,
+    span: 'col-span-2 sm:col-span-6',
+    extraClass: 'uppercase placeholder:normal-case tracking-wider',
+  },
+]
+
 export default function Contact() {
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    service: '',
-    date: '',
-    message: '',
-  })
+  const [form, setForm] = useState(emptyForm)
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -49,7 +74,7 @@ export default function Contact() {
       if (!res.ok) throw new Error('Failed to send message')
 
       setSubmitted(true)
-      setForm({ name: '', email: '', phone: '', service: '', date: '', message: '' })
+      setForm(emptyForm)
     } catch (err) {
       setError('Sorry, your message could not be sent. Please call or text us at 780-504-7505.')
     } finally {
@@ -262,6 +287,28 @@ export default function Contact() {
                       className="w-full bg-brand-dark border border-white/10 focus:border-brand-orange text-white placeholder-white/20 rounded-lg px-4 py-3 text-sm outline-none transition-colors"
                     />
                   </div>
+
+                  <fieldset className="space-y-3">
+                    <legend className="text-white text-sm font-bold uppercase tracking-wider mb-1">Your Vehicle</legend>
+                    <div className="grid grid-cols-2 sm:grid-cols-6 gap-4">
+                      {vehicleFields.map(({ name, label, placeholder, inputMode, maxLength, span, extraClass = '' }) => (
+                        <div key={name} className={span}>
+                          <label htmlFor={`vehicle-${name}`} className="block text-white/50 text-xs uppercase tracking-wider mb-1.5">{label}</label>
+                          <input
+                            id={`vehicle-${name}`}
+                            type="text"
+                            name={name}
+                            inputMode={inputMode}
+                            maxLength={maxLength}
+                            value={form[name]}
+                            onChange={handleChange}
+                            placeholder={placeholder}
+                            className={`w-full bg-brand-dark border border-white/10 focus:border-brand-orange text-white placeholder-white/20 rounded-lg px-4 py-3 text-sm outline-none transition-colors ${extraClass}`}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </fieldset>
 
                   <div>
                     <label className="block text-white/50 text-xs uppercase tracking-wider mb-1.5">Service Type</label>
