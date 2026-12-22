@@ -5,6 +5,12 @@ import AnimatedSection from '../components/AnimatedSection'
 import SectionHeading from '../components/SectionHeading'
 import GrayscaleImage from '../components/GrayscaleImage'
 import Seo from '../components/Seo'
+import DatePicker, { formatLongDate } from '../components/DatePicker'
+
+import { holidayName } from '../utils/holidays'
+
+// Shop is closed Saturday (6), Sunday (0), and on holidays (see utils/holidays.js).
+const isShopClosed = date => date.getDay() === 0 || date.getDay() === 6 || holidayName(date) !== null
 
 const serviceOptions = [
   'Oil Change',
@@ -44,7 +50,7 @@ const vehicleFields = [
   {
     name: 'vin',
     label: 'VIN',
-    placeholder: '17 characters — driver-side dash or door jamb',
+    placeholder: 'On the dash or door jamb',
     maxLength: 17,
     span: 'col-span-2 sm:col-span-6',
     extraClass: 'uppercase placeholder:normal-case tracking-wider',
@@ -68,7 +74,8 @@ export default function Contact() {
       const res = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ 'form-name': 'contact', ...form }).toString(),
+        // Send the date as "Monday, January 5, 2027" so the notification email is easy to read.
+        body: new URLSearchParams({ 'form-name': 'contact', ...form, date: formatLongDate(form.date) }).toString(),
       })
 
       if (!res.ok) throw new Error('Failed to send message')
@@ -326,13 +333,12 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="block text-white/50 text-xs uppercase tracking-wider mb-1.5">Preferred Date</label>
-                    <input
-                      type="date"
-                      name="date"
+                    <label htmlFor="preferred-date" className="block text-white/50 text-xs uppercase tracking-wider mb-1.5">Preferred Service Date</label>
+                    <DatePicker
+                      id="preferred-date"
                       value={form.date}
-                      onChange={handleChange}
-                      className="w-full bg-brand-dark border border-white/10 focus:border-brand-orange text-white rounded-lg px-4 py-3 text-sm outline-none transition-colors"
+                      onChange={date => setForm(f => ({ ...f, date }))}
+                      isDisabled={isShopClosed}
                     />
                   </div>
 
