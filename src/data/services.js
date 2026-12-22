@@ -3,6 +3,9 @@ import { Zap, GitMerge, Activity, ShieldCheck, Wind, Gauge } from 'lucide-react'
 export const specialtyServices = [
   {
     slug: 'engine-diagnostics-rebuild',
+    seoTitle: "Diesel & Truck Engine Repair | Sherwood Park, AB",
+    metaDescription: "Check engine light, rough running, injectors, turbos and rebuilds for diesel and gas trucks. Real diagnosis before any quote. Sherwood Park, AB.",
+    h1: "Truck & Diesel Engine Diagnostics and Repair",
     icon: Zap,
     title: 'Engine Diagnostics & Rebuild',
     shortDesc: "When your check engine light comes on or your diesel starts acting up, we get to the actual root cause — not just clear the code and send you home hoping for the best.",
@@ -11,6 +14,9 @@ export const specialtyServices = [
   },
   {
     slug: 'transmission-repair-rebuild',
+    seoTitle: "Truck Transmission Repair & Rebuilds | Sherwood Park",
+    metaDescription: "Slipping, shuddering or harsh shifts? Automatic and manual transmission repair, torque converters, clutches and rebuilds in Sherwood Park, AB.",
+    h1: "Truck Transmission Repair & Rebuilds",
     icon: GitMerge,
     title: 'Transmission Repair & Rebuild',
     shortDesc: "Slipping gears, shuddering, weird noises at speed — transmission problems don't fix themselves. We rebuild them right, using quality parts that'll outlast the factory unit.",
@@ -19,6 +25,9 @@ export const specialtyServices = [
   },
   {
     slug: 'suspension-steering',
+    seoTitle: "Truck Suspension & Steering Repair | Sherwood Park",
+    metaDescription: "Leaf springs, shocks, struts and steering repair for trucks that tow and haul. Honest inspection in Sherwood Park, AB.",
+    h1: "Truck Suspension & Steering Repair",
     icon: Activity,
     title: 'Suspension & Steering',
     shortDesc: "A truck is only as capable as what's underneath it. Whether you're hauling, towing, or building something lifted, we'll set it up right so it handles the way it should.",
@@ -27,6 +36,9 @@ export const specialtyServices = [
   },
   {
     slug: 'electrical-diagnostics',
+    seoTitle: "Truck Electrical Repair & Diagnostics | Sherwood Park",
+    metaDescription: "Wiring faults, battery drains, charging problems and ABS or traction lights, traced to the real cause. Sherwood Park, AB.",
+    h1: "Truck Electrical Diagnostics & Repair",
     icon: ShieldCheck,
     title: 'Electrical & Diagnostics',
     shortDesc: "Electrical gremlins are the worst — and the hardest to find if you don't have the right tools and experience. We do. We track it down fast and fix it properly.",
@@ -35,6 +47,9 @@ export const specialtyServices = [
   },
   {
     slug: 'hvac-repair',
+    seoTitle: "Truck AC & Heater Repair | Sherwood Park, AB",
+    metaDescription: "AC recharge from $189, leak detection, compressors, heater cores and blower motors for trucks in Sherwood Park, AB.",
+    h1: "Truck AC & Heater Repair",
     icon: Wind,
     title: 'HVAC System Repair',
     shortDesc: "Alberta winters are brutal and summers aren't much better. Your heat and AC have to work. If your climate control is acting up, bring it in and we'll sort it out.",
@@ -43,6 +58,9 @@ export const specialtyServices = [
   },
   {
     slug: 'performance-upgrades',
+    seoTitle: "Truck & Diesel Performance Upgrades | Sherwood Park",
+    metaDescription: "Tuning, exhaust, intake and fuel upgrades with BTR, Texas Speed, Borla and BD Diesel, set up for how you drive and tow. Sherwood Park, AB.",
+    h1: "Truck & Diesel Performance Upgrades",
     icon: Gauge,
     title: 'Performance Upgrades',
     shortDesc: "Want more out of your truck than it came with from the factory? We do performance builds and upgrades — from bolt-ons to full engine work. Tell us what you're after.",

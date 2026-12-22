@@ -16,36 +16,11 @@ import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import NotFound from './pages/NotFound'
 import { trackLeadClicks } from './utils/analytics'
+import { businessSchema } from './data/business'
 
 function OldBlogRedirect() {
   const { slug } = useParams()
   return <Navigate to={`/know-your-truck/${slug}`} replace />
-}
-
-const localBusinessSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'AutoRepair',
-  name: 'Immortal Automotive Performance Inc.',
-  image: 'https://immortalauto.com/logo.png',
-  url: 'https://immortalauto.com',
-  telephone: '+1-780-504-7505',
-  priceRange: '$$',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '114 Sioux Rd',
-    addressLocality: 'Sherwood Park',
-    addressRegion: 'AB',
-    addressCountry: 'CA',
-  },
-  areaServed: ['Sherwood Park, AB', 'Edmonton, AB'],
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '17:00',
-    },
-  ],
 }
 
 function ScrollToTop() {
@@ -62,7 +37,7 @@ function LeadTracking() {
 export default function App() {
   return (
     <>
-      <JsonLd data={localBusinessSchema} />
+      <JsonLd data={businessSchema} />
       <ScrollToTop />
       <LeadTracking />
       <div className="min-h-screen flex flex-col">

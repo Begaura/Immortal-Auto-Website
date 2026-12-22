@@ -101,8 +101,8 @@ export default function Contact() {
   return (
     <>
       <Seo
-        title="Contact Us | Book Truck & Diesel Repair | Immortal Automotive, Sherwood Park AB"
-        description="Book your truck or diesel repair at Immortal Automotive in Sherwood Park, AB. Call 780-504-7505 or request an appointment online — fast response, straight answers."
+        title="Book Truck Repair in Sherwood Park | Immortal Automotive"
+        description="Book online or call 780-504-7505. 114 Sioux Rd, Sherwood Park. Open Monday–Friday, 9 AM–5 PM."
         path="/contact"
       />
       {/* ── Hero ── */}
@@ -185,9 +185,9 @@ export default function Contact() {
                         <Icon size={18} className="text-brand-orange" />
                       </div>
                       <div>
-                        <div className="text-white/40 text-xs uppercase tracking-wider mb-0.5">{label}</div>
+                        <div className="text-white/55 text-xs uppercase tracking-wider mb-0.5">{label}</div>
                         <div className="text-white font-semibold text-sm group-hover:text-brand-orange transition-colors">{value}</div>
-                        <div className="text-white/40 text-xs">{sub}</div>
+                        <div className="text-white/55 text-xs">{sub}</div>
                       </div>
                     </a>
                   ))}
@@ -207,7 +207,7 @@ export default function Contact() {
                     ].map(({ day, hours, open }) => (
                       <div key={day} className="flex justify-between items-center text-sm py-1.5 border-b border-white/5 last:border-0">
                         <span className="text-white/60">{day}</span>
-                        <span className={open ? 'text-white font-medium' : 'text-white/30'}>{hours}</span>
+                        <span className={open ? 'text-white font-medium' : 'text-white/50'}>{hours}</span>
                       </div>
                     ))}
                   </div>

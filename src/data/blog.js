@@ -1,8 +1,10 @@
 // content blocks: a string is a paragraph (**bold** supported),
 // { h2: '...' } / { h3: '...' } are headings, { list: [...] } is a bullet list.
+// service: slug of the related service page, linked at the end of the post.
 export const posts = [
   {
     slug: 'signs-your-transmission-is-failing',
+    service: 'transmission-repair-rebuild',
     title: '5 Signs Your Transmission Is Failing',
     excerpt: 'Slipping gears, shuddering, and delayed engagement all mean something — here\'s how to tell the difference between a minor fix and a bigger problem before it strands you.',
     content: [
@@ -23,6 +25,7 @@ export const posts = [
   },
   {
     slug: 'diesel-truck-winter-maintenance-checklist-alberta',
+    service: 'engine-diagnostics-rebuild',
     title: 'Diesel Truck Winter Maintenance Checklist for Alberta',
     excerpt: 'Gelled fuel, weak batteries, and hard cold starts are the biggest threats to a diesel truck in an Alberta winter — here\'s what to check before the temperature drops.',
     content: [
@@ -47,6 +50,7 @@ export const posts = [
   },
   {
     slug: 'what-happens-during-a-check-engine-light-diagnostic',
+    service: 'engine-diagnostics-rebuild',
     title: "Check Engine Light On? Here's What Actually Happens During a Diagnostic",
     excerpt: 'A check engine light can mean a lot of things — from a loose gas cap to a failing sensor. Here\'s what an honest diagnostic actually involves.',
     content: [
@@ -67,6 +71,7 @@ export const posts = [
   },
   {
     slug: 'diesel-dpf-clogging-signs-prevention-alberta',
+    service: 'engine-diagnostics-rebuild',
     title: 'Signs Your Diesel DPF Is Clogging, and How to Prevent It in Alberta',
     excerpt: 'Frequent regens, lost power, and DPF warnings all point to a filter that\'s loading up — here\'s what causes it and how Alberta diesel owners can keep it from happening.',
     content: [
@@ -106,6 +111,7 @@ export const posts = [
   },
   {
     slug: 'transmission-service-vs-transmission-flush',
+    service: 'transmission-repair-rebuild',
     title: "Transmission Service vs. Transmission Flush: What's the Difference?",
     excerpt: 'Both replace your transmission fluid, but they do it differently — here\'s how a drain and fill compares to a fluid exchange, and which one makes sense for your vehicle.',
     content: [

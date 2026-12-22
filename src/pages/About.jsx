@@ -43,7 +43,7 @@ export default function About() {
   return (
     <>
       <Seo
-        title="About Immortal Automotive | Honest Diesel & Truck Mechanics in Sherwood Park, AB"
+        title="About Immortal Automotive | Truck Mechanics in Sherwood Park"
         description="Meet Immortal Automotive Performance Inc. — a Sherwood Park truck and diesel repair shop built on honest diagnostics, fair pricing, and no upselling. Learn our story and values."
         path="/about"
       />

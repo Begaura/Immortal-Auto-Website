@@ -1,9 +1,16 @@
 import { Link } from 'react-router-dom'
 import { Phone, MapPin, Clock, Globe } from 'lucide-react'
 
+// Each links to its own service page; services without one yet go to the price list.
 const services = [
-  'General Repair', 'Oil Changes', 'Brake Repair', 'Engine Repair',
-  'Transmission Repair', 'Suspension', 'Diesel Diagnostics', 'HVAC Repair',
+  { label: 'General Repair', to: '/services' },
+  { label: 'Oil Changes', to: '/services' },
+  { label: 'Brake Repair', to: '/services' },
+  { label: 'Engine Repair', to: '/services/engine-diagnostics-rebuild' },
+  { label: 'Transmission Repair', to: '/services/transmission-repair-rebuild' },
+  { label: 'Suspension', to: '/services/suspension-steering' },
+  { label: 'Diesel Diagnostics', to: '/services/engine-diagnostics-rebuild' },
+  { label: 'HVAC Repair', to: '/services/hvac-repair' },
 ]
 
 export default function Footer() {
@@ -52,10 +59,10 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-bold uppercase tracking-widest text-xs mb-4">Services</h3>
             <ul className="space-y-2">
-              {services.map(s => (
-                <li key={s}>
-                  <Link to="/services" className="text-white/60 hover:text-brand-orange text-sm transition-colors">
-                    {s}
+              {services.map(({ label, to }) => (
+                <li key={label}>
+                  <Link to={to} className="text-white/60 hover:text-brand-orange text-sm transition-colors">
+                    {label}
                   </Link>
                 </li>
               ))}

@@ -11,8 +11,8 @@ export default function Services() {
   return (
     <>
       <Seo
-        title="Truck Repair Services & Pricing | Engine, Transmission & Brake Repair | Immortal Automotive"
-        description="Transparent pricing on oil changes, brake repair, transmission service, engine diagnostics, and diesel performance upgrades in Sherwood Park, AB. See our full service menu and starting prices."
+        title="Truck Repair Services & Prices | Sherwood Park, AB"
+        description="Starting prices for oil changes, brakes, AC and diagnostics, plus engine, transmission and performance work for trucks and diesels in Sherwood Park."
         path="/services"
       />
       {/* ── Page Hero ── */}
@@ -39,11 +39,11 @@ export default function Services() {
             transition={{ duration: 0.7 }}
             className="max-w-3xl"
           >
-            <span className="section-label block mb-4">Expert Repair</span>
-            <h1 className="font-display text-7xl md:text-8xl lg:text-9xl leading-none text-white mb-6 tracking-wide">
+            <h1 className="section-label block mb-4">Truck Repair Services & Pricing</h1>
+            <p className="font-display text-7xl md:text-8xl lg:text-9xl leading-none text-white mb-6 tracking-wide">
               Truck Engine &{' '}
               <span className="text-gradient">Transmission Specialists</span>
-            </h1>
+            </p>
             <p className="text-white/60 text-lg leading-relaxed mb-8 max-w-xl">
               We've seen it all — blown head gaskets, slipping transmissions, mystery codes that three other shops couldn't crack. If your truck's got a problem, we'll find it, tell you straight what it costs, and fix it right.
             </p>

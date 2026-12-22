@@ -53,8 +53,8 @@ export default function Brands() {
   return (
     <div className="bg-brand-dark">
       <Seo
-        title="Brands We Trust | Performance Parts & Truck Accessories | Immortal Automotive"
-        description="See the performance and diesel parts brands Immortal Automotive installs and stands behind — including BTR, Texas Speed, Borla, BD Diesel, Corsa, and more."
+        title="Performance Parts & Accessories We Install | Immortal Automotive"
+        description="BTR, Texas Speed, BD Diesel, Borla, WeatherTech and more, installed at our Sherwood Park, AB shop."
         path="/brands"
       />
 
