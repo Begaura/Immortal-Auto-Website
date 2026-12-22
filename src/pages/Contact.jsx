@@ -40,21 +40,18 @@ export default function Contact() {
     setError('')
 
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ 'form-name': 'contact', ...form }).toString(),
       })
 
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}))
-        throw new Error(data.error || 'Failed to send message')
-      }
+      if (!res.ok) throw new Error('Failed to send message')
 
       setSubmitted(true)
       setForm({ name: '', email: '', phone: '', service: '', date: '', message: '' })
     } catch (err) {
-      setError(err.message || 'Failed to send message')
+      setError('Sorry, your message could not be sent. Please call or text us at 780-504-7505.')
     } finally {
       setLoading(false)
     }
@@ -223,7 +220,7 @@ export default function Contact() {
                   </button>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="card-dark p-6 md:p-8 rounded-xl space-y-5">
+                <form name="contact" onSubmit={handleSubmit} className="card-dark p-6 md:p-8 rounded-xl space-y-5">
                   <h3 className="text-xl font-black text-white mb-2">Request a Booking</h3>
                   <p className="text-white/50 text-sm">Fill out the form below and we'll be in touch within one business day.</p>
 
