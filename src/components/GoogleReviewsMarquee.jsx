@@ -1,4 +1,5 @@
 import { Star } from 'lucide-react'
+import { GOOGLE_PROFILE_URL } from '../data/business'
 
 const reviews = [
   {
@@ -52,7 +53,6 @@ function ReviewCard({ name, text }) {
   )
 }
 
-const GOOGLE_PROFILE_URL = 'https://www.google.com/maps/search/?api=1&query=Immortal+Automotive+Performance+Inc+114+Sioux+Rd+Sherwood+Park+AB'
 
 export default function GoogleReviewsMarquee() {
   const loop = [...reviews, ...reviews]

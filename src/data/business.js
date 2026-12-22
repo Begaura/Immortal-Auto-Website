@@ -1,6 +1,8 @@
 // The business's structured data, in one place. Only facts shown on the site belong here.
-// Still to add once the shop confirms them: geo (latitude/longitude),
-// hasMap (Google Business Profile link) and sameAs (Google profile, Facebook, Instagram).
+// Still to add once the shop sends them: Facebook / Instagram URLs in sameAs.
+
+// The shop's Google Business Profile (stable "cid" form of the link the owner shared).
+export const GOOGLE_PROFILE_URL = 'https://www.google.com/maps?cid=12950653242043886395'
 
 export const BUSINESS_ID = 'https://immortalauto.com/#business'
 
@@ -23,6 +25,9 @@ export const businessSchema = {
     postalCode: 'T8A 3X5',
     addressCountry: 'CA',
   },
+  geo: { '@type': 'GeoCoordinates', latitude: 53.5347747, longitude: -113.3254241 },
+  hasMap: GOOGLE_PROFILE_URL,
+  sameAs: [GOOGLE_PROFILE_URL],
   areaServed: ['Sherwood Park, AB', 'Edmonton, AB'],
   openingHoursSpecification: [
     {
