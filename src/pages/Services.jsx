@@ -96,7 +96,7 @@ export default function Services() {
             <div className="overflow-x-auto rounded-xl border border-white/10">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-brand-orange text-white">
+                  <tr className="bg-brand-orange-deep text-white">
                     <th className="text-left px-6 py-4 font-bold uppercase tracking-wider">Service</th>
                     <th className="text-left px-6 py-4 font-bold uppercase tracking-wider">Starting At</th>
                     <th className="text-left px-6 py-4 font-bold uppercase tracking-wider hidden sm:table-cell">Includes</th>
@@ -139,7 +139,7 @@ export default function Services() {
         <div className="absolute inset-0 bg-brand-dark/70" />
         {/* Orange label banner — matching reference image style */}
         <div className="absolute bottom-0 left-0 right-0">
-          <div className="bg-brand-orange px-8 py-3 inline-block">
+          <div className="bg-brand-orange-deep px-8 py-3 inline-block">
             <span className="text-white font-black text-xl uppercase tracking-widest">Transmission Repair</span>
           </div>
         </div>
@@ -199,7 +199,7 @@ export default function Services() {
                 Tell us what's going on and we'll get you in. No obligation, no runaround — just straight answers and solid work.
               </p>
               <ul className="space-y-2 mb-8">
-                {['Free diagnostic estimate', 'Same-day appointments often available', 'We tell you the cost before we touch it'].map(item => (
+                {['Same-day appointments often available', 'We tell you the cost before we touch it'].map(item => (
                   <li key={item} className="flex items-center gap-2 text-white/70 text-sm">
                     <CheckCircle2 size={15} className="text-brand-orange" />
                     {item}
@@ -219,7 +219,7 @@ export default function Services() {
                   {[
                     { label: 'Phone', value: '780-504-7505', href: 'tel:7805047505' },
                     { label: 'Email', value: 'info@immortalauto.com', href: 'mailto:info@immortalauto.com' },
-                    { label: 'Address', value: '114 Sioux Rd, Sherwood Park, AB', href: null },
+                    { label: 'Address', value: '114 Sioux Rd, Sherwood Park, AB T8A 3X5', href: null },
                     { label: 'Hours', value: 'Mon–Fri 9AM–5PM | Sat–Sun Closed', href: null },
                   ].map(({ label, value, href }) => (
                     <div key={label} className="flex flex-col gap-0.5">

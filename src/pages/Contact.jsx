@@ -169,7 +169,7 @@ export default function Contact() {
                     {
                       icon: MapPin,
                       label: 'Location',
-                      value: '114 Sioux Rd, Sherwood Park, AB',
+                      value: '114 Sioux Rd, Sherwood Park, AB T8A 3X5',
                       href: 'https://maps.google.com/?q=114+Sioux+Rd+Sherwood+Park+AB',
                       sub: 'Get directions',
                     },

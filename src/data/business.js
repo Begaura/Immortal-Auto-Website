@@ -1,5 +1,5 @@
 // The business's structured data, in one place. Only facts shown on the site belong here.
-// Still to add once the shop confirms them: postalCode, geo (latitude/longitude),
+// Still to add once the shop confirms them: geo (latitude/longitude),
 // hasMap (Google Business Profile link) and sameAs (Google profile, Facebook, Instagram).
 
 export const BUSINESS_ID = 'https://immortalauto.com/#business'
@@ -20,6 +20,7 @@ export const businessSchema = {
     streetAddress: '114 Sioux Rd',
     addressLocality: 'Sherwood Park',
     addressRegion: 'AB',
+    postalCode: 'T8A 3X5',
     addressCountry: 'CA',
   },
   areaServed: ['Sherwood Park, AB', 'Edmonton, AB'],

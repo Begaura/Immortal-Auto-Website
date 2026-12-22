@@ -131,7 +131,7 @@ export default function DatePicker({ id, value, onChange, isDisabled = () => fal
                     aria-pressed={isSelected}
                     className={`h-9 rounded-lg text-sm transition-colors ${
                       isSelected
-                        ? 'bg-brand-orange text-white font-bold'
+                        ? 'bg-brand-orange-deep text-white font-bold'
                         : disabled
                           ? 'text-white/15 cursor-not-allowed'
                           : `text-white hover:bg-brand-orange/20 ${isToday ? 'ring-1 ring-brand-orange/60' : ''}`

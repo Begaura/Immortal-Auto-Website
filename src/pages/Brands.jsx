@@ -109,7 +109,7 @@ export default function Brands() {
       </section>
 
       {/* Divider banner */}
-      <div className="relative h-28 bg-brand-orange overflow-hidden">
+      <div className="relative h-28 bg-brand-orange-deep overflow-hidden">
         <div className="absolute inset-0 opacity-10"
           style={{
             backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.5) 10px, rgba(0,0,0,0.5) 11px)'

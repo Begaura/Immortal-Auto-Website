@@ -88,7 +88,7 @@ export default function Footer() {
               <li>
                 <span className="flex items-start gap-2.5 text-white/60 text-sm">
                   <MapPin size={14} className="mt-0.5 flex-shrink-0 text-brand-orange" />
-                  114 Sioux Rd, Sherwood Park, AB
+                  114 Sioux Rd, Sherwood Park, AB T8A 3X5
                 </span>
               </li>
               <li>
@@ -109,7 +109,7 @@ export default function Footer() {
       <div className="border-t border-white/5 bg-brand-dark">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/30">
           <span>© {new Date().getFullYear()} Immortal Automotive Performance Inc. All rights reserved.</span>
-          <span>114 Sioux Rd, Sherwood Park, AB</span>
+          <span>114 Sioux Rd, Sherwood Park, AB T8A 3X5</span>
         </div>
       </div>
     </footer>

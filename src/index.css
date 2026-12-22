@@ -18,11 +18,11 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold px-6 py-3 rounded transition-all duration-200 uppercase tracking-wide text-sm;
+    @apply inline-flex items-center gap-2 bg-brand-orange-deep hover:bg-brand-orange-deeper text-white font-bold px-6 py-3 rounded transition-all duration-200 uppercase tracking-wide text-sm;
   }
 
   .btn-outline {
-    @apply inline-flex items-center gap-2 border-2 border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-white font-bold px-6 py-3 rounded transition-all duration-200 uppercase tracking-wide text-sm;
+    @apply inline-flex items-center gap-2 border-2 border-brand-orange text-brand-orange hover:bg-brand-orange-deep hover:text-white font-bold px-6 py-3 rounded transition-all duration-200 uppercase tracking-wide text-sm;
   }
 
   .section-label {
