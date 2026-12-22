@@ -10,20 +10,22 @@ import SectionHeading from '../components/SectionHeading'
 import GrayscaleImage from '../components/GrayscaleImage'
 import GoogleReviewsMarquee from '../components/GoogleReviewsMarquee'
 import Seo from '../components/Seo'
+import JsonLd from '../components/JsonLd'
+import { websiteSchema } from '../data/business'
 
 const services = [
-  { icon: Wrench, label: 'General Repair' },
-  { icon: Droplets, label: 'Oil Changes' },
-  { icon: Disc3, label: 'Brake Repair' },
-  { icon: Zap, label: 'Engine Repair' },
-  { icon: GitMerge, label: 'Transmission Repair' },
-  { icon: Activity, label: 'Suspension' },
-  { icon: Settings2, label: 'Axle Repair' },
-  { icon: Wind, label: 'HVAC System Repair' },
-  { icon: ShieldCheck, label: 'Diagnosis & Electrical' },
-  { icon: Thermometer, label: 'Coolant System Repair' },
-  { icon: Gauge, label: 'Performance Tuning' },
-  { icon: Settings2, label: 'Fleet Maintenance' },
+  { icon: Wrench, label: 'General Repair', to: '/services' },
+  { icon: Droplets, label: 'Oil Changes', to: '/services' },
+  { icon: Disc3, label: 'Brake Repair', to: '/services' },
+  { icon: Zap, label: 'Engine Repair', to: '/services/engine-diagnostics-rebuild' },
+  { icon: GitMerge, label: 'Transmission Repair', to: '/services/transmission-repair-rebuild' },
+  { icon: Activity, label: 'Suspension', to: '/services/suspension-steering' },
+  { icon: Settings2, label: 'Axle Repair', to: '/services' },
+  { icon: Wind, label: 'HVAC System Repair', to: '/services/hvac-repair' },
+  { icon: ShieldCheck, label: 'Diagnosis & Electrical', to: '/services/electrical-diagnostics' },
+  { icon: Thermometer, label: 'Coolant System Repair', to: '/services' },
+  { icon: Gauge, label: 'Performance Tuning', to: '/services/performance-upgrades' },
+  { icon: Settings2, label: 'Fleet Maintenance', to: '/services' },
 ]
 
 const whyUs = [
@@ -44,10 +46,11 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Immortal Automotive Performance Inc. | Heavy Duty Truck & Diesel Repair in Sherwood Park & Edmonton, AB"
-        description="Trusted heavy duty truck and diesel repair shop in Sherwood Park, AB, serving Edmonton. Engine diagnostics, transmission rebuilds, brakes, and fleet maintenance — honest pricing, straight answers."
+        title="Truck & Diesel Repair in Sherwood Park, AB | Immortal Automotive"
+        description="Truck and diesel repair in Sherwood Park, serving Edmonton. Diagnostics, transmissions, brakes and performance work. You approve the price first."
         path="/"
       />
+      <JsonLd data={websiteSchema} />
       {/* ── Hero ── */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0">
@@ -70,24 +73,24 @@ export default function Home() {
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
           <motion.div
-            initial={{ opacity: 0, y: 60 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="max-w-4xl"
           >
-            <motion.span
-              initial={{ opacity: 0, x: -20 }}
+            <motion.div
+              initial={false}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2, duration: 0.5 }}
-              className="section-label inline-block mb-4"
+              className="inline-block mb-4"
             >
-              Sherwood Park & Edmonton, AB
-            </motion.span>
+              <h1 className="section-label">Truck & Diesel Repair · Sherwood Park & Edmonton, AB</h1>
+            </motion.div>
 
-            <h1 className="font-display text-8xl sm:text-9xl lg:text-[10rem] leading-none text-white mb-6">
+            <p className="font-display text-8xl sm:text-9xl lg:text-[10rem] leading-none text-white mb-6">
               <span className="block tracking-wide">Your Truck.</span>
               <span className="block text-gradient tracking-tight">Our Obsession.</span>
-            </h1>
+            </p>
 
             <p className="text-lg md:text-xl text-white/70 mb-8 leading-relaxed max-w-xl">
               From daily drivers to full performance builds — Sherwood Park's most trusted diesel and truck specialists.
@@ -205,17 +208,19 @@ export default function Home() {
           />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {services.map(({ icon: Icon, label }, i) => (
+            {services.map(({ icon: Icon, label, to }, i) => (
               <AnimatedSection key={label} delay={i * 0.05}>
+                <Link to={to} className="block h-full">
                 <motion.div
                   whileHover={{ y: -4, borderColor: 'rgba(249,115,22,0.5)' }}
-                  className="card-dark p-5 flex flex-col items-center text-center gap-3 cursor-default transition-colors"
+                  className="card-dark p-5 flex flex-col items-center text-center gap-3 h-full transition-colors"
                 >
                   <div className="w-12 h-12 rounded-lg bg-brand-orange/10 border border-brand-orange/20 flex items-center justify-center">
                     <Icon size={22} className="text-brand-orange" />
                   </div>
                   <span className="text-white/80 text-sm font-semibold">{label}</span>
                 </motion.div>
+                </Link>
               </AnimatedSection>
             ))}
           </div>

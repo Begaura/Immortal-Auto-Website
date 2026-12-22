@@ -8,6 +8,7 @@ import Seo from '../components/Seo'
 import DatePicker, { formatLongDate } from '../components/DatePicker'
 
 import { holidayName } from '../utils/holidays'
+import { track } from '../utils/analytics'
 
 // Shop is closed Saturday (6), Sunday (0), and on holidays (see utils/holidays.js).
 const isShopClosed = date => date.getDay() === 0 || date.getDay() === 6 || holidayName(date) !== null
@@ -87,6 +88,7 @@ export default function Contact() {
 
       if (!res.ok) throw new Error('Failed to send message')
 
+      track('generate_lead', { service: form.service || 'not specified' })
       setSubmitted(true)
       setForm(emptyForm)
     } catch (err) {
@@ -99,8 +101,8 @@ export default function Contact() {
   return (
     <>
       <Seo
-        title="Contact Us | Book Truck & Diesel Repair | Immortal Automotive, Sherwood Park AB"
-        description="Book your truck or diesel repair at Immortal Automotive in Sherwood Park, AB. Call 780-504-7505 or request an appointment online — fast response, straight answers."
+        title="Book Truck Repair in Sherwood Park | Immortal Automotive"
+        description="Book online or call 780-504-7505. 114 Sioux Rd, Sherwood Park. Open Monday–Friday, 9 AM–5 PM."
         path="/contact"
       />
       {/* ── Hero ── */}
@@ -118,7 +120,7 @@ export default function Contact() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
@@ -167,7 +169,7 @@ export default function Contact() {
                     {
                       icon: MapPin,
                       label: 'Location',
-                      value: '114 Sioux Rd, Sherwood Park, AB',
+                      value: '114 Sioux Rd, Sherwood Park, AB T8A 3X5',
                       href: 'https://maps.google.com/?q=114+Sioux+Rd+Sherwood+Park+AB',
                       sub: 'Get directions',
                     },
@@ -183,9 +185,9 @@ export default function Contact() {
                         <Icon size={18} className="text-brand-orange" />
                       </div>
                       <div>
-                        <div className="text-white/40 text-xs uppercase tracking-wider mb-0.5">{label}</div>
+                        <div className="text-white/55 text-xs uppercase tracking-wider mb-0.5">{label}</div>
                         <div className="text-white font-semibold text-sm group-hover:text-brand-orange transition-colors">{value}</div>
-                        <div className="text-white/40 text-xs">{sub}</div>
+                        <div className="text-white/55 text-xs">{sub}</div>
                       </div>
                     </a>
                   ))}
@@ -205,7 +207,7 @@ export default function Contact() {
                     ].map(({ day, hours, open }) => (
                       <div key={day} className="flex justify-between items-center text-sm py-1.5 border-b border-white/5 last:border-0">
                         <span className="text-white/60">{day}</span>
-                        <span className={open ? 'text-white font-medium' : 'text-white/30'}>{hours}</span>
+                        <span className={open ? 'text-white font-medium' : 'text-white/50'}>{hours}</span>
                       </div>
                     ))}
                   </div>

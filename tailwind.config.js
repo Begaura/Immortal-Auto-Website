@@ -7,6 +7,9 @@ export default {
         brand: {
           orange: '#F97316',
           'orange-dark': '#EA580C',
+          // Behind white text: white on #C2410C passes WCAG AA (5.2:1); #F97316 did not (2.8:1)
+          'orange-deep': '#C2410C',
+          'orange-deeper': '#9A3412',
           dark: '#0A0A0A',
           'dark-2': '#111111',
           'dark-3': '#1C1C1C',

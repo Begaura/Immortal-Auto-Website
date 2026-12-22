@@ -11,8 +11,8 @@ export default function Services() {
   return (
     <>
       <Seo
-        title="Truck Repair Services & Pricing | Engine, Transmission & Brake Repair | Immortal Automotive"
-        description="Transparent pricing on oil changes, brake repair, transmission service, engine diagnostics, and diesel performance upgrades in Sherwood Park, AB. See our full service menu and starting prices."
+        title="Truck Repair Services & Prices | Sherwood Park, AB"
+        description="Starting prices for oil changes, brakes, AC and diagnostics, plus engine, transmission and performance work for trucks and diesels in Sherwood Park."
         path="/services"
       />
       {/* ── Page Hero ── */}
@@ -34,16 +34,16 @@ export default function Services() {
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
             className="max-w-3xl"
           >
-            <span className="section-label block mb-4">Expert Repair</span>
-            <h1 className="font-display text-7xl md:text-8xl lg:text-9xl leading-none text-white mb-6 tracking-wide">
+            <h1 className="section-label block mb-4">Truck Repair Services & Pricing</h1>
+            <p className="font-display text-7xl md:text-8xl lg:text-9xl leading-none text-white mb-6 tracking-wide">
               Truck Engine &{' '}
               <span className="text-gradient">Transmission Specialists</span>
-            </h1>
+            </p>
             <p className="text-white/60 text-lg leading-relaxed mb-8 max-w-xl">
               We've seen it all — blown head gaskets, slipping transmissions, mystery codes that three other shops couldn't crack. If your truck's got a problem, we'll find it, tell you straight what it costs, and fix it right.
             </p>
@@ -96,7 +96,7 @@ export default function Services() {
             <div className="overflow-x-auto rounded-xl border border-white/10">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-brand-orange text-white">
+                  <tr className="bg-brand-orange-deep text-white">
                     <th className="text-left px-6 py-4 font-bold uppercase tracking-wider">Service</th>
                     <th className="text-left px-6 py-4 font-bold uppercase tracking-wider">Starting At</th>
                     <th className="text-left px-6 py-4 font-bold uppercase tracking-wider hidden sm:table-cell">Includes</th>
@@ -139,7 +139,7 @@ export default function Services() {
         <div className="absolute inset-0 bg-brand-dark/70" />
         {/* Orange label banner — matching reference image style */}
         <div className="absolute bottom-0 left-0 right-0">
-          <div className="bg-brand-orange px-8 py-3 inline-block">
+          <div className="bg-brand-orange-deep px-8 py-3 inline-block">
             <span className="text-white font-black text-xl uppercase tracking-widest">Transmission Repair</span>
           </div>
         </div>
@@ -199,7 +199,7 @@ export default function Services() {
                 Tell us what's going on and we'll get you in. No obligation, no runaround — just straight answers and solid work.
               </p>
               <ul className="space-y-2 mb-8">
-                {['Free diagnostic estimate', 'Same-day appointments often available', 'We tell you the cost before we touch it'].map(item => (
+                {['Same-day appointments often available', 'We tell you the cost before we touch it'].map(item => (
                   <li key={item} className="flex items-center gap-2 text-white/70 text-sm">
                     <CheckCircle2 size={15} className="text-brand-orange" />
                     {item}
@@ -219,7 +219,7 @@ export default function Services() {
                   {[
                     { label: 'Phone', value: '780-504-7505', href: 'tel:7805047505' },
                     { label: 'Email', value: 'info@immortalauto.com', href: 'mailto:info@immortalauto.com' },
-                    { label: 'Address', value: '114 Sioux Rd, Sherwood Park, AB', href: null },
+                    { label: 'Address', value: '114 Sioux Rd, Sherwood Park, AB T8A 3X5', href: null },
                     { label: 'Hours', value: 'Mon–Fri 9AM–5PM | Sat–Sun Closed', href: null },
                   ].map(({ label, value, href }) => (
                     <div key={label} className="flex flex-col gap-0.5">

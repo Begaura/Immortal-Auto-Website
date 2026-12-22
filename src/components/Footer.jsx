@@ -1,9 +1,16 @@
 import { Link } from 'react-router-dom'
 import { Phone, MapPin, Clock, Globe } from 'lucide-react'
 
+// Each links to its own service page; services without one yet go to the price list.
 const services = [
-  'General Repair', 'Oil Changes', 'Brake Repair', 'Engine Repair',
-  'Transmission Repair', 'Suspension', 'Diesel Diagnostics', 'HVAC Repair',
+  { label: 'General Repair', to: '/services' },
+  { label: 'Oil Changes', to: '/services' },
+  { label: 'Brake Repair', to: '/services' },
+  { label: 'Engine Repair', to: '/services/engine-diagnostics-rebuild' },
+  { label: 'Transmission Repair', to: '/services/transmission-repair-rebuild' },
+  { label: 'Suspension', to: '/services/suspension-steering' },
+  { label: 'Diesel Diagnostics', to: '/services/engine-diagnostics-rebuild' },
+  { label: 'HVAC Repair', to: '/services/hvac-repair' },
 ]
 
 export default function Footer() {
@@ -52,10 +59,10 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-bold uppercase tracking-widest text-xs mb-4">Services</h3>
             <ul className="space-y-2">
-              {services.map(s => (
-                <li key={s}>
-                  <Link to="/services" className="text-white/60 hover:text-brand-orange text-sm transition-colors">
-                    {s}
+              {services.map(({ label, to }) => (
+                <li key={label}>
+                  <Link to={to} className="text-white/60 hover:text-brand-orange text-sm transition-colors">
+                    {label}
                   </Link>
                 </li>
               ))}
@@ -81,7 +88,7 @@ export default function Footer() {
               <li>
                 <span className="flex items-start gap-2.5 text-white/60 text-sm">
                   <MapPin size={14} className="mt-0.5 flex-shrink-0 text-brand-orange" />
-                  114 Sioux Rd, Sherwood Park, AB
+                  114 Sioux Rd, Sherwood Park, AB T8A 3X5
                 </span>
               </li>
               <li>
@@ -102,7 +109,7 @@ export default function Footer() {
       <div className="border-t border-white/5 bg-brand-dark">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/30">
           <span>© {new Date().getFullYear()} Immortal Automotive Performance Inc. All rights reserved.</span>
-          <span>114 Sioux Rd, Sherwood Park, AB</span>
+          <span>114 Sioux Rd, Sherwood Park, AB T8A 3X5</span>
         </div>
       </div>
     </footer>

@@ -40,7 +40,7 @@ export default function GrayscaleImage({
         width={width}
         height={height}
         loading={loading}
-        fetchPriority={fetchPriority}
+        fetchpriority={fetchPriority}  // lowercase: React 18 drops the camelCase prop
         className={`w-full h-full object-cover grayscale contrast-125 brightness-75 ${className}`}
       />
       {/* Orange gradient accent — mimics the selective-color look */}

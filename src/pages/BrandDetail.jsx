@@ -1,7 +1,9 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
-import { Phone, ChevronRight, ChevronLeft, Tag } from 'lucide-react'
+import { Phone, ChevronRight, Tag } from 'lucide-react'
 import AnimatedSection from '../components/AnimatedSection'
 import Seo from '../components/Seo'
+import JsonLd from '../components/JsonLd'
+import Breadcrumbs, { breadcrumbSchema } from '../components/Breadcrumbs'
 import { allBrands } from '../data/brands'
 
 export default function BrandDetail() {
@@ -11,22 +13,22 @@ export default function BrandDetail() {
   if (!brand) return <Navigate to="/brands" replace />
 
   const { name, logo, tagline, desc, badge } = brand
+  const path = `/brands/${slug}`
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Brands', path: '/brands' }, { name, path }]
 
   return (
     <>
       <Seo
-        title={`${name} — ${tagline} | Immortal Automotive`}
+        title={`${name}: ${tagline} | Installed in Sherwood Park, AB`}
         description={`${desc} Installed by Immortal Automotive in Sherwood Park, AB.`}
-        path={`/brands/${slug}`}
+        path={path}
       />
+      <JsonLd data={breadcrumbSchema(crumbs)} />
 
       <section className="relative pt-36 pb-20 bg-brand-dark overflow-hidden">
         <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-orange" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link to="/brands" className="inline-flex items-center gap-1 text-white/50 hover:text-brand-orange text-sm font-semibold uppercase tracking-wide mb-8 transition-colors">
-            <ChevronLeft size={16} />
-            All Brands
-          </Link>
+          <Breadcrumbs items={crumbs} />
 
           <AnimatedSection>
             {logo && (

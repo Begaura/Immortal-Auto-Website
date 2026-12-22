@@ -41,7 +41,7 @@ export default function FAQ() {
   return (
     <>
       <Seo
-        title="Frequently Asked Questions | Immortal Automotive, Sherwood Park AB"
+        title="Truck Repair FAQ | Immortal Automotive, Sherwood Park"
         description="Answers to common questions about pricing, appointments, turnaround time, and the services Immortal Automotive offers in Sherwood Park & Edmonton, AB."
         path="/faq"
       />

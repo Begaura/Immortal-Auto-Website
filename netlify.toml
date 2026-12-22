@@ -18,7 +18,22 @@
   to = "/know-your-truck/:splat"
   status = 301
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No catch-all rewrite: every page is pre-rendered to its own HTML file (scripts/prerender.mjs),
+# so unknown URLs fall through to dist/404.html with a real 404 status.
+
+# Vite's built files have content hashes in their names, so they never change: cache for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Photos and logos keep their names when replaced, so cache for 30 days only.
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

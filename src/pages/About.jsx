@@ -43,7 +43,7 @@ export default function About() {
   return (
     <>
       <Seo
-        title="About Immortal Automotive | Honest Diesel & Truck Mechanics in Sherwood Park, AB"
+        title="About Immortal Automotive | Truck Mechanics in Sherwood Park"
         description="Meet Immortal Automotive Performance Inc. — a Sherwood Park truck and diesel repair shop built on honest diagnostics, fair pricing, and no upselling. Learn our story and values."
         path="/about"
       />
@@ -97,7 +97,7 @@ export default function About() {
                   height={900}
                 />
                 {/* Orange label banner overlay — like in the reference images */}
-                <div className="absolute bottom-0 left-0 right-0 bg-brand-orange px-6 py-3 flex items-center gap-3">
+                <div className="absolute bottom-0 left-0 right-0 bg-brand-orange-deep px-6 py-3 flex items-center gap-3">
                   <ShieldCheck size={20} className="text-white" />
                   <div>
                     <div className="text-white font-black text-base uppercase tracking-widest leading-none">OUR PROMISE</div>
@@ -176,7 +176,7 @@ export default function About() {
         <div className="absolute inset-0 bg-black/70" />
         <div className="absolute inset-0 hazard-stripe" />
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-brand-orange" />
-        <div className="absolute bottom-0 left-0 right-0 bg-brand-orange px-8 py-4">
+        <div className="absolute bottom-0 left-0 right-0 bg-brand-orange-deep px-8 py-4">
           <span className="font-display text-3xl text-white uppercase tracking-widest">Truck Specialists — Sherwood Park, AB</span>
         </div>
       </div>

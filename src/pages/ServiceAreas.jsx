@@ -19,7 +19,7 @@ export default function ServiceAreas() {
   return (
     <>
       <Seo
-        title="Service Areas | Truck & Diesel Repair Near Sherwood Park & Edmonton, AB"
+        title="Truck Repair for Sherwood Park & Edmonton | Immortal Automotive"
         description="Immortal Automotive Performance Inc. is based in Sherwood Park, AB and proudly serves truck and diesel repair customers throughout Sherwood Park and Edmonton."
         path="/service-areas"
       />

@@ -1,8 +1,11 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
-import { CheckCircle2, ChevronRight, ChevronLeft, Phone } from 'lucide-react'
+import { CheckCircle2, ChevronRight, Phone } from 'lucide-react'
 import AnimatedSection from '../components/AnimatedSection'
 import SectionHeading from '../components/SectionHeading'
 import Seo from '../components/Seo'
+import JsonLd from '../components/JsonLd'
+import Breadcrumbs, { breadcrumbSchema } from '../components/Breadcrumbs'
+import { BUSINESS_ID } from '../data/business'
 import { specialtyServices } from '../data/services'
 
 export default function ServiceDetail() {
@@ -11,30 +14,37 @@ export default function ServiceDetail() {
 
   if (!service) return <Navigate to="/services" replace />
 
-  const { icon: Icon, title, shortDesc, longDesc, items } = service
+  const { icon: Icon, title, seoTitle, metaDescription, h1, longDesc, items } = service
+  const path = `/services/${slug}`
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: title, path }]
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: title,
+    serviceType: title,
+    description: metaDescription,
+    url: `https://immortalauto.com${path}`,
+    provider: { '@id': BUSINESS_ID },
+    areaServed: ['Sherwood Park, AB', 'Edmonton, AB'],
+  }
 
   return (
     <>
-      <Seo
-        title={`${title} in Sherwood Park, AB | Immortal Automotive`}
-        description={`${shortDesc} Serving Sherwood Park & Edmonton, AB.`}
-        path={`/services/${slug}`}
-      />
+      <Seo title={seoTitle} description={metaDescription} path={path} />
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={breadcrumbSchema(crumbs)} />
 
       <section className="relative pt-36 pb-20 bg-brand-dark overflow-hidden">
         <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-orange" />
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link to="/services" className="inline-flex items-center gap-1 text-white/50 hover:text-brand-orange text-sm font-semibold uppercase tracking-wide mb-8 transition-colors">
-            <ChevronLeft size={16} />
-            All Services
-          </Link>
+          <Breadcrumbs items={crumbs} />
 
           <AnimatedSection>
             <div className="w-14 h-14 rounded-lg bg-brand-orange/10 border border-brand-orange/20 flex items-center justify-center mb-6">
               <Icon size={26} className="text-brand-orange" />
             </div>
             <h1 className="font-display text-6xl md:text-7xl text-white leading-none tracking-wide mb-6">
-              {title}
+              {h1}
             </h1>
             <p className="text-white/60 text-lg leading-relaxed max-w-2xl mb-10">
               {longDesc}

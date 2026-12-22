@@ -1,8 +1,11 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, Phone } from 'lucide-react'
+import { ChevronRight, Phone } from 'lucide-react'
 import AnimatedSection from '../components/AnimatedSection'
 import Seo from '../components/Seo'
 import JsonLd from '../components/JsonLd'
+import Breadcrumbs, { breadcrumbSchema } from '../components/Breadcrumbs'
+import { BUSINESS_ID } from '../data/business'
+import { specialtyServices } from '../data/services'
 import { posts } from '../data/blog'
 
 function renderParagraph(text) {
@@ -21,27 +24,31 @@ export default function BlogPost() {
   if (!post) return <Navigate to="/know-your-truck" replace />
 
   const { title, excerpt, content } = post
+  const path = `/know-your-truck/${slug}`
+  const related = specialtyServices.find(s => s.slug === post.service)
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Know Your Truck', path: '/know-your-truck' }, { name: title, path }]
 
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: title,
-    author: { '@type': 'Organization', name: 'Immortal Automotive Performance Inc.' },
-    publisher: { '@type': 'Organization', name: 'Immortal Automotive Performance Inc.' },
+    description: excerpt,
+    mainEntityOfPage: `https://immortalauto.com${path}`,
+    image: 'https://immortalauto.com/burnout-truck.webp',
+    author: { '@id': BUSINESS_ID },
+    publisher: { '@id': BUSINESS_ID },
   }
 
   return (
     <>
-      <Seo title={`${title} | Know Your Truck | Immortal Automotive`} description={excerpt} path={`/know-your-truck/${slug}`} />
+      <Seo title={`${title} | Know Your Truck | Immortal Automotive`} description={excerpt} path={path} />
       <JsonLd data={articleSchema} />
+      <JsonLd data={breadcrumbSchema(crumbs)} />
 
       <section className="relative pt-36 pb-16 bg-brand-dark overflow-hidden">
         <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-orange" />
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link to="/know-your-truck" className="inline-flex items-center gap-1 text-white/50 hover:text-brand-orange text-sm font-semibold uppercase tracking-wide mb-8 transition-colors">
-            <ChevronLeft size={16} />
-            All Articles
-          </Link>
+          <Breadcrumbs items={crumbs} />
           <AnimatedSection>
             <h1 className="font-display text-5xl md:text-6xl text-white leading-tight tracking-wide">
               {title}
@@ -62,6 +69,19 @@ export default function BlogPost() {
             )
             return <p key={i}>{renderParagraph(block)}</p>
           })}
+
+          {related && (
+            <Link
+              to={`/services/${related.slug}`}
+              className="mt-10 flex items-center justify-between gap-4 card-dark p-5 hover:border-brand-orange/40 transition-colors group"
+            >
+              <span>
+                <span className="block text-brand-orange text-xs font-bold uppercase tracking-widest mb-1">Related service</span>
+                <span className="block text-white font-semibold group-hover:text-brand-orange transition-colors">{related.h1}</span>
+              </span>
+              <ChevronRight size={20} className="text-brand-orange flex-shrink-0" />
+            </Link>
+          )}
         </div>
       </section>
 
