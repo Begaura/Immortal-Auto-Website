@@ -8,6 +8,7 @@ import Seo from '../components/Seo'
 import DatePicker, { formatLongDate } from '../components/DatePicker'
 
 import { holidayName } from '../utils/holidays'
+import { track } from '../utils/analytics'
 
 // Shop is closed Saturday (6), Sunday (0), and on holidays (see utils/holidays.js).
 const isShopClosed = date => date.getDay() === 0 || date.getDay() === 6 || holidayName(date) !== null
@@ -87,6 +88,7 @@ export default function Contact() {
 
       if (!res.ok) throw new Error('Failed to send message')
 
+      track('generate_lead', { service: form.service || 'not specified' })
       setSubmitted(true)
       setForm(emptyForm)
     } catch (err) {

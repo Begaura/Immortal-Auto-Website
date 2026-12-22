@@ -15,6 +15,7 @@ import ServiceAreas from './pages/ServiceAreas'
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import NotFound from './pages/NotFound'
+import { trackLeadClicks } from './utils/analytics'
 
 function OldBlogRedirect() {
   const { slug } = useParams()
@@ -53,11 +54,17 @@ function ScrollToTop() {
   return null
 }
 
+function LeadTracking() {
+  useEffect(trackLeadClicks, [])
+  return null
+}
+
 export default function App() {
   return (
     <>
       <JsonLd data={localBusinessSchema} />
       <ScrollToTop />
+      <LeadTracking />
       <div className="min-h-screen flex flex-col">
         <Navbar />
         <main className="flex-1">
