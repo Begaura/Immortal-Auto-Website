@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -14,6 +14,7 @@ import FAQ from './pages/FAQ'
 import ServiceAreas from './pages/ServiceAreas'
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
+import NotFound from './pages/NotFound'
 
 function OldBlogRedirect() {
   const { slug } = useParams()
@@ -54,7 +55,7 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <>
       <JsonLd data={localBusinessSchema} />
       <ScrollToTop />
       <div className="min-h-screen flex flex-col">
@@ -74,10 +75,11 @@ export default function App() {
             <Route path="/know-your-truck/:slug" element={<BlogPost />} />
             <Route path="/blog" element={<Navigate to="/know-your-truck" replace />} />
             <Route path="/blog/:slug" element={<OldBlogRedirect />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />
       </div>
-    </BrowserRouter>
+    </>
   )
 }
