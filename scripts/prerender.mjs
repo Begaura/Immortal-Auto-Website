@@ -26,7 +26,9 @@ const page = url => {
 }
 
 for (const url of routes) {
-  const file = url === '/' ? join(dist, 'index.html') : join(dist, url.slice(1), 'index.html')
+  // /services is written as services.html (not services/index.html) so Netlify serves it at
+  // /services with no redirect to /services/, matching the canonical URLs and sitemap.
+  const file = url === '/' ? join(dist, 'index.html') : join(dist, `${url.slice(1)}.html`)
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, page(url))
 }
